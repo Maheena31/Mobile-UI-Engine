@@ -1,0 +1,87 @@
+{
+  "initialScreen": "home",
+  "data": {
+    "notes": []
+  },
+  "screens": {
+    "home": {
+      "title": "Personal Notes",
+      "backgroundColor": "#FFFFF0",
+      "components": [
+        {
+          "type": "text",
+          "value": "Your Personal Space",
+          "style": {
+            "fontSize": 23,
+            "fontWeight": "bold",
+            "color": "#1E3A8A",
+            "marginBottom": 10
+          }
+        },
+        {
+          "type": "text",
+          "value": "Capture your thoughts and ideas.",
+          "style": {
+            "fontSize": 14,
+            "color": "#64748B",
+            "marginBottom": 20
+          }
+        },
+        {
+          "type": "container",
+          "style": {
+            "width": "100%",
+            "backgroundColor": "#FFFFFF",
+            "padding": 18,
+            "borderRadius": 14
+          },
+          "children": [
+            {
+              "type": "text",
+              "value": "Create a Note",
+              "style": {
+                "fontSize": 18,
+                "fontWeight": "bold",
+                "marginBottom": 8
+              }
+            },
+            {
+              "type": "input",
+              "id": "noteInput",
+              "placeholder": "Write your idea here..."
+            },
+            {
+              "type": "button",
+              "label": "Save Note",
+              "action": "addItem",
+              "inputId": "noteInput",
+              "dataSource": "notes",
+              "titleField": "title",
+              "style": {
+                "width": "100%"
+              }
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": "My Saved Notes",
+          "style": {
+            "fontSize": 20,
+            "fontWeight": "bold",
+            "color": "#1E293B",
+            "alignSelf": "flex-start",
+            "marginTop": 25
+          }
+        },
+        {
+          "type": "list",
+          "dataSource": "notes",
+          "titleField": "title",
+          "showDelete": true,
+          "emptyMessage": "No notes yet. Create your first note!"
+        }
+      ]
+    }
+  }
+}

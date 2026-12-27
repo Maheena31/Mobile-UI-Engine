@@ -1,0 +1,280 @@
+{
+  "initialScreen": "welcome",
+  "data": {
+    "tasks": []
+  },
+  "screens": {
+    "welcome": {
+      "title": "Mobile UI Engine",
+      "backgroundColor": "#FFFFF0",
+      "components": [
+        {
+          "type": "text",
+          "value": "Welcome!",
+          "style": {
+            "fontSize": 32,
+            "fontWeight": "bold",
+            "color": "#1E3A8A",
+            "marginTop": 65,
+            "marginBottom": 12
+          }
+        },
+        {
+          "type": "text",
+          "value": "Organize your day Stay less Stressed",
+          "style": {
+            "fontSize": 16,
+            "color": "#64748B",
+            "textAlign": "center",
+            "marginBottom": 35
+          }
+        },
+        {
+          "type": "container",
+          "style": {
+            "width": "100%",
+            "backgroundColor": "#FFFFFF",
+            "padding": 22,
+            "borderRadius": 18,
+            "marginTop": 50
+          },
+          "children": [
+            {
+              "type": "input",
+              "id": "usernameInput",
+              "placeholder": "What's your name?"
+            },
+            {
+              "type": "button",
+              "label": "Continue",
+              "action": "saveInput",
+              "inputId": "usernameInput",
+              "stateKey": "username",
+              "target": "dashboard",
+              "style": {
+                "width": "100%"
+              }
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": "Make today productive!",
+          "style": {
+            "fontSize": 14,
+            "color": "#64748B",
+            "marginTop": 200
+          }
+        }
+      ]
+    },
+    "dashboard": {
+      "title": "My Dashboard",
+      "backgroundColor": "#FFFFF0",
+      "components": [
+        {
+          "type": "row",
+          "style": {
+            "width": "100%",
+            "justifyContent": "space-between",
+            "alignItems": "center",
+            "marginTop": 20,
+            "marginBottom": 30
+          },
+          "children": [
+            {
+              "type": "column",
+              "style": {
+                "flex": 1
+              },
+              "children": [
+                {
+                  "type": "text",
+                  "value": "Welcome back, {{username}}!",
+                  "style": {
+                    "fontSize": 18,
+                    "fontWeight": "bold",
+                    "color": "#1E293B"
+                  }
+                },
+                {
+                  "type": "date",
+                  "style": {
+                    "marginTop": 5
+                  }
+                }
+              ]
+            },
+            {
+              "type": "progress",
+              "label": "Today's Progress",
+              "dataSource": "tasks",
+              "statusField": "completed",
+              "variant": "circle",
+              "style": {
+                "marginLeft": 10
+              }
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": "Your Daily Tasks",
+          "style": {
+            "fontSize": 21,
+            "fontWeight": "bold",
+            "color": "#1E293B",
+            "alignSelf": "center",
+            "marginBottom": 50
+          }
+        },
+        {
+          "type": "container",
+          "style": {
+            "width": "100%",
+            "backgroundColor": "#FFFFFF",
+            "padding": 16,
+            "borderRadius": 14
+          },
+          "children": [
+            {
+              "type": "text",
+              "value": "Add a new task",
+              "style": {
+                "fontSize": 16,
+                "fontWeight": "bold",
+                "color": "#334155"
+              }
+            },
+            {
+              "type": "input",
+              "id": "taskInput",
+              "placeholder": "Enter your task"
+            },
+            {
+              "type": "button",
+              "label": "+ Add Task",
+              "action": "addItem",
+              "inputId": "taskInput",
+              "dataSource": "tasks",
+              "titleField": "title",
+              "style": {
+                "width": "100%"
+              }
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": "Task List",
+          "style": {
+            "fontSize": 19,
+            "fontWeight": "bold",
+            "color": "#1E293B",
+            "alignSelf": "center",
+            "marginTop": 25,
+            "marginBottom": 5
+          }
+        },
+        {
+          "type": "list",
+          "dataSource": "tasks",
+          "titleField": "title",
+          "statusField": "completed",
+          "showToggle": true,
+          "showDelete": true,
+          "onAllComplete": "completed"
+        },
+
+        {
+          "type": "button",
+          "label": "← Back",
+          "action": "navigate",
+          "target": "welcome",
+          "style": {
+          "width": 108,
+          "marginTop": 15,
+          "marginBottom": 1
+        }
+        },
+        
+        {
+          "type": "text",
+          "value": "Keep going! Every small step counts.",
+          "style": {
+            "fontSize": 13,
+            "color": "#64748B",
+            "marginTop": 20,
+            "textAlign": "center"
+          }
+        }
+      ]
+    },
+    "completed": {
+      "backgroundColor": "#F0FDF4",
+      "components": [
+        {
+          "type": "text",
+          "value": "🎉",
+          "style": {
+            "fontSize": 65,
+            "marginTop": 100,
+            "marginBottom": 20
+          }
+        },
+        {
+          "type": "text",
+          "value": "Well Done, {{username}}!",
+          "style": {
+            "fontSize": 27,
+            "fontWeight": "bold",
+            "color": "#166534",
+            "textAlign": "center",
+            "marginBottom": 15
+          }
+        },
+        {
+          "type": "text",
+          "value": "You successfully completed all your tasks!",
+          "style": {
+            "fontSize": 17,
+            "color": "#334155",
+            "textAlign": "center",
+            "marginBottom": 15
+          }
+        },
+        {
+          "type": "text",
+          "value": "Thank you See you tomorrow!",
+          "style": {
+            "fontSize": 19,
+            "fontWeight": "bold",
+            "color": "#000000",
+            "marginTop": 100
+          }
+        },
+        {
+          "type": "text",
+          "value": "Have a great day ahead🌞",
+          "style": {
+            "fontSize": 14,
+            "color": "#64748B",
+            "textAlign": "center",
+            "marginTop": 15
+          }
+        },
+        {
+          "type": "button",
+          "label": "Start a New Day",
+          "action": "clearList",
+          "dataSource": "tasks",
+          "target": "dashboard",
+          "style": {
+            "width": 220,
+            "marginTop": 50
+          }
+        }
+      ]
+    }
+  }
+}
